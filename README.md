@@ -1,5 +1,7 @@
 # magpie-wps-lingxi-guard
 
+[![CI](https://github.com/appoint233/magpie-wps-lingxi-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/appoint233/magpie-wps-lingxi-guard/actions/workflows/ci.yml)
+
 > Magpie / OpenCode provider plugin for **WPS 灵犀 (Lingxi Claw)** — with a guard against the
 > `403 → lapsed` misclassification that silently drops healthy accounts from routing.
 
@@ -78,6 +80,9 @@ if (res.status === 403) {
 npm install
 npm test
 ```
+
+`npm test` 由 `tests/run.mjs` 枚举 `tests/*.test.mjs` 后交给 `node --test`，不依赖 shell 或 Node 的
+glob 行为。CI（`.github/workflows/ci.yml`）在 Node 20 / 22 / 24 上运行同一组测试。
 
 `tests/usage-403.test.mjs` 用 fetch 桩覆盖五种响应：
 

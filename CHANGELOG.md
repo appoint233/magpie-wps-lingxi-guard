@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.2 — 2026-12-06
+
+### 修复
+
+- **`npm test` 在 Node 20 下无法运行**
+  0.1.1 改用的 `node --test "tests/**/*.test.mjs"` 依赖的 glob 位置参数在 Node 20 下不受支持，
+  通配符会被当作字面路径，报 `Could not find '…/tests/**/*.test.mjs'`。
+  改为 `node tests/run.mjs`：由脚本枚举 `tests/*.test.mjs` 后显式传给 `node --test`，
+  不依赖 shell 或 Node 的 glob 行为。
+
+### 变更
+
+- 新增 GitHub Actions（`.github/workflows/ci.yml`）：在 Node 20 / 22 / 24 上依次执行
+  `npm ci`、`npm run check`、`npm test`。上面这个问题就是首次 CI 运行时暴露的。
+- `package-lock.json` 的版本号与 `package.json` 对齐（此前停留在 0.1.0）。
+
+### 更正
+
+- 0.1.0 的「新增」一节曾把 `tests/local/` 下的三个本机探测脚本写成 `tests/` 下的公开文件，
+  已改正。公开的测试文件只有 `tests/usage-403.test.mjs`。
+
 ## 0.1.1 — 2026-12-05
 
 ### 修复
@@ -29,10 +50,9 @@
 
 ### 新增
 
-- `tests/usage-403.test.mjs` — 5 个用例覆盖 401 / 403 / 空体 / `v7code` / 200
-- `tests/refresh-fix.mjs` — 真实账号 refresh / usage / models 跑通验证
-- `tests/kso-ab.mjs` — KSO cookie 对两套端点的 AB 影响测试
-- `tests/live-probe.mjs` — 真实账号 usage / refresh / models 探测
+- `tests/usage-403.test.mjs` — 5 个用例覆盖 401 / 403 / 空体 / `v7code` / 200（随仓库发布）
+- `tests/local/` — 本机探测脚本（`refresh-fix.mjs`、`kso-ab.mjs`、`live-probe.mjs` 等）。
+  含本机账号探测代码，已由 `.gitignore` 排除，不随仓库发布。
 
 ### 说明
 

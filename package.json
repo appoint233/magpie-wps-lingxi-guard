@@ -1,6 +1,6 @@
 {
   "name": "magpie-wps-lingxi-guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Magpie provider plugin for WPS Lingxi (WPS 灵犀) with a guard against the 403-as-expired misclassification that silently drops healthy accounts from routing",
   "type": "module",
   "main": "./index.mjs",
@@ -33,7 +33,7 @@
     "maxConcurrency": 4
   },
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test": "node tests/run.mjs",
     "check": "node --check index.mjs"
   },
   "dependencies": {
