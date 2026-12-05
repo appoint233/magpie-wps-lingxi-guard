@@ -7,7 +7,11 @@
 <img src="./icon.png" width="100" height="100" alt="WPS 灵犀" />
 </div>
 
-## 为什么有这个分支
+## 为什么有这个仓库
+
+**上游已停止公开维护**：`KevinFX-code/magpie-wps-lingxi` 与更早的
+`baijiu666/magpie-wps-lingxi` 两个 GitHub 仓库均已删除，npm 上的 `0.3.9` 成了唯一公开基线。
+本仓库在此基础上继续维护，并优先修复一个会直接影响可用性的语义 bug。
 
 `@kevinfx/magpie-wps-lingxi` 0.3.9 的 `auth.usage` 把 **401 和 403 合并成一个分支**：
 
@@ -116,10 +120,13 @@ github:appoint233/magpie-wps-lingxi-guard
 
 ## 来源与许可
 
-MIT。协议实现基线取自
-[`@kevinfx/magpie-wps-lingxi`](https://github.com/KevinFX-code/magpie-wps-lingxi) 0.3.9，
-其 README 记录的更早来源链为
-[`baijiu666/magpie-wps-lingxi`](https://github.com/baijiu666/magpie-wps-lingxi) 0.4.11。
-本分支只做上文的语义修复与相应测试，未改动上游协议实现。
+MIT。协议实现基线取自 `@kevinfx/magpie-wps-lingxi` 0.3.9（npm 发布包），
+其 README 记录的更早来源链为 `baijiu666/magpie-wps-lingxi` 0.4.11。
+上述两个 GitHub 仓库在 2026-12 时已不可访问，因此此处仅保留包名与版本号作为出处。
+
+本仓库在此基线上继续维护：已修复上文的 403 语义误判，并配套回归测试。
+后续版本变化见 [CHANGELOG](./CHANGELOG.md)。
+
+素材与商标归 WPS / 金山办公所有；本项目仅作本地客户端接入用途。
 
 素材与商标归 WPS / 金山办公所有；本项目仅作本地客户端接入用途。
