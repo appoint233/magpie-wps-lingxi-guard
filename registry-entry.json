@@ -1,0 +1,11 @@
+{
+  "package": "magpie-wps-lingxi-guard",
+  "name": "WPS 灵犀 (Guard)",
+  "providers": [
+    "wps-lingxi"
+  ],
+  "summary": {
+    "en": "WPS Lingxi provider with a guard against 403-as-expired misclassification: 403 (quota/rate-limit) never marks an account lapsed, only 401 does.",
+    "zh": "WPS 灵犀 provider，修复 403（额度/限流）被误判为登录失效的问题：只有 401 才标记账号掉线，403 一律保留。"
+  }
+}
