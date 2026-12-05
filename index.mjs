@@ -1072,7 +1072,8 @@ function isQuotaError(source) {
   return /智点额度|额度已用完|额度不足|余额不足|申请更多智点|quota\s*(?:is\s*)?(?:exhausted|exceeded)|insufficient\s+credits?/i.test(text)
 }
 
-function chatErrorCode(error) {  if (["invalid_request", "unsupported_request", "tool_call_protocol_error"].includes(error?.code)) return error.code
+function chatErrorCode(error) {
+  if (["invalid_request", "unsupported_request", "tool_call_protocol_error"].includes(error?.code)) return error.code
   if (isAuditError(error)) return "audit_blocked"
   if (isPermissionDenied(error)) return error.upstreamCode
   if (isInvalidArgument(error)) return error.upstreamCode
