@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 — 2026-12-05
+
+### 修复
+
+- **`npm test` 在 Node 24 下无法运行**
+  `node --test tests/` 会把目录当模块解析并报 `Cannot find module`。
+  改为 `node --test "tests/**/*.test.mjs"`。此前只有直接指定测试文件才能跑通，
+  克隆仓库后 `npm test` 必然失败。
+
 ## 0.1.0 — 2026-12-05
 
 首个版本。基于 `@kevinfx/magpie-wps-lingxi` 0.3.9 基线，聚焦 `403` 误判修复。
